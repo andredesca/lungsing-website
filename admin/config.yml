@@ -1,0 +1,70 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+locale: "id"
+
+collections:
+  - name: "site"
+    label: "Konten Situs"
+    files:
+      - name: "site"
+        label: "Semua Konten"
+        file: "content/site.json"
+        fields:
+          - { label: "Nama Brand", name: "brand", widget: "string" }
+          - { label: "Nomor WhatsApp (format 62xxx, tanpa +)", name: "whatsapp", widget: "string" }
+
+          - label: "Beranda (Hero)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Label kecil di atas judul", name: "eyebrow", widget: "string" }
+              - { label: "Judul utama", name: "headline", widget: "string" }
+              - { label: "Judul utama (bagian miring)", name: "headline_italic", widget: "string" }
+              - { label: "Paragraf pembuka", name: "lede", widget: "text" }
+
+          - label: "Tentang Kami"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Label kecil", name: "eyebrow", widget: "string" }
+              - { label: "Judul", name: "heading", widget: "string" }
+              - { label: "Isi cerita", name: "body", widget: "text" }
+
+          - label: "Nilai / Keunggulan (3 kartu)"
+            name: "values"
+            widget: "list"
+            fields:
+              - { label: "Judul", name: "title", widget: "string" }
+              - { label: "Deskripsi", name: "description", widget: "text" }
+
+          - label: "Galeri Produk"
+            name: "gallery"
+            widget: "list"
+            fields:
+              - { label: "Nama Produk", name: "name", widget: "string" }
+              - { label: "Harga", name: "price", widget: "string" }
+              - label: "Foto Produk (kosongkan untuk pakai corak bawaan)"
+                name: "image"
+                widget: "image"
+                required: false
+              - label: "Corak bawaan (dipakai jika foto kosong)"
+                name: "swatch"
+                widget: "select"
+                options: ["swatch-1", "swatch-2", "swatch-3", "swatch-4", "swatch-5", "swatch-6"]
+              - { label: "Kartu ukuran tinggi (lebih besar di galeri)", name: "tall", widget: "boolean", default: false }
+
+          - label: "Lokasi"
+            name: "location"
+            widget: "object"
+            fields:
+              - { label: "Alamat lengkap", name: "address", widget: "string" }
+              - { label: "Jam buka", name: "hours", widget: "string" }
+              - { label: "Kontak", name: "contact", widget: "string" }
+              - { label: "Kata kunci pencarian peta", name: "map_query", widget: "string" }
+
+          - { label: "Catatan footer", name: "footer_note", widget: "string" }

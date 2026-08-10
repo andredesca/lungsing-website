@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNGSIN — Tenun Tangan, Motif Warisan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #1F3552;
+    --indigo-deep: #14243A;
+    --warp: #F2ECDF;
+    --thread-white: #FFFDF8;
+    --ochre: #C6862B;
+    --ochre-dark: #8C5E1C;
+    --rust: #9C4A2E;
+    --ink: #2B2620;
+    --ink-soft: #6B6255;
+    --line: #DDD2BC;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--warp);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; margin: 0; color: var(--indigo-deep); }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ochre-dark);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  button { font-family: 'Work Sans', sans-serif; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(242,236,223,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1080px; margin: 0 auto; }
+  .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; letter-spacing: 0.02em; color: var(--indigo-deep); }
+  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); transition: color 0.15s; }
+  .nav-links a:hover { color: var(--indigo); }
+  .nav-cta {
+    background: var(--indigo); color: var(--thread-white); border: none;
+    padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--indigo-deep); }
+
+  .hero { padding: 72px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.06; font-weight: 600; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: italic; font-weight: 500; color: var(--rust); }
+  .hero p.lede { font-size: 17px; color: var(--ink-soft); line-height: 1.65; max-width: 46ch; margin: 20px 0 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--indigo); color: var(--thread-white); border: none; padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--indigo-deep); }
+  .btn-ghost { background: transparent; color: var(--indigo-deep); border: 1px solid var(--line); padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--indigo); }
+  .hero-visual {
+    aspect-ratio: 4/5; border-radius: 16px; position: relative; overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, var(--indigo) 0px, var(--indigo) 3px, transparent 3px, transparent 22px),
+      repeating-linear-gradient(0deg, var(--ochre) 0px, var(--ochre) 2px, transparent 2px, transparent 18px),
+      var(--thread-white);
+  }
+  .hero-visual .badge {
+    position: absolute; bottom: 20px; left: 20px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+    background: rgba(20,36,58,0.85); color: var(--thread-white); padding: 6px 12px; border-radius: 999px;
+  }
+
+  .weave-divider { height: 14px; display: flex; }
+  .weave-divider span { flex: 1; }
+  .weave-divider span:nth-child(4n+1) { background: var(--indigo); }
+  .weave-divider span:nth-child(4n+2) { background: var(--ochre); }
+  .weave-divider span:nth-child(4n+3) { background: var(--rust); }
+  .weave-divider span:nth-child(4n+4) { background: var(--warp); }
+
+  .about { padding: 72px 0; background: var(--thread-white); }
+  .about-top { max-width: 62ch; }
+  .about h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; margin-top: 8px; }
+  .about p.body { font-size: 16px; color: var(--ink-soft); line-height: 1.75; margin-top: 16px; }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .value-card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--warp); }
+  .value-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--indigo); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .value-mark span { width: 12px; height: 12px; background: var(--ochre); border-radius: 2px; transform: rotate(45deg); }
+  .value-card h3 { font-size: 17px; font-weight: 600; }
+  .value-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-top: 8px; }
+
+  .gallery { padding: 72px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; margin-top: 8px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gallery-item { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--thread-white); }
+  .gallery-item.tall { grid-row: span 2; }
+  .swatch { aspect-ratio: 1/1; background-size: cover; background-position: center; }
+  .gallery-item.tall .swatch { aspect-ratio: 1/2.15; }
+  .swatch-1 { background-image: repeating-linear-gradient(45deg, var(--indigo), var(--indigo) 10px, var(--ochre) 10px, var(--ochre) 20px); }
+  .swatch-2 { background-image: repeating-linear-gradient(135deg, var(--rust), var(--rust) 8px, var(--warp) 8px, var(--warp) 16px); }
+  .swatch-3 { background-image: radial-gradient(circle at 30% 30%, var(--ochre) 0 6px, transparent 7px), linear-gradient(var(--indigo), var(--indigo)); background-size: 24px 24px, cover; }
+  .swatch-4 { background-image: repeating-linear-gradient(90deg, var(--indigo-deep), var(--indigo-deep) 4px, var(--warp) 4px, var(--warp) 8px); }
+  .swatch-5 { background-image: repeating-linear-gradient(0deg, var(--ochre), var(--ochre) 6px, var(--rust) 6px, var(--rust) 12px); }
+  .swatch-6 { background-image: repeating-linear-gradient(60deg, var(--indigo), var(--indigo) 5px, var(--thread-white) 5px, var(--thread-white) 10px); }
+  .gallery-caption { padding: 14px 16px; }
+  .gallery-caption .name { font-weight: 500; font-size: 14px; }
+  .gallery-caption .price { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .gallery-note { font-size: 13px; color: var(--ink-soft); margin-top: 20px; font-style: italic; }
+
+  .location { padding: 72px 0; }
+  .location h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; margin-top: 8px; }
+  .location-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; margin-top: 32px; align-items: start; }
+  .location-info { display: flex; flex-direction: column; gap: 14px; }
+  .location-row { display: flex; gap: 12px; align-items: flex-start; }
+  .location-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--ochre); transform: rotate(45deg); margin-top: 7px; flex-shrink: 0; }
+  .location-row div p { margin: 0; font-size: 14px; line-height: 1.6; }
+  .location-row .label { font-weight: 600; }
+  .location-row .value { color: var(--ink-soft); margin-top: 2px; }
+  .map-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4/3; }
+  .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .reviews { padding: 72px 0 88px; background: var(--thread-white); }
+  .reviews-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; margin-top: 36px; }
+  .rating-summary { border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: var(--warp); align-self: start; }
+  .rating-big { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 600; color: var(--indigo-deep); line-height: 1; }
+  .knots { display: flex; gap: 5px; margin-top: 10px; }
+  .knot { width: 16px; height: 16px; border-radius: 4px; background: var(--line); transform: rotate(45deg); }
+  .knot.filled { background: var(--ochre); }
+  .rating-count { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+  form.review-form { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .field label { font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px; }
+  .field input, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: 'Work Sans', sans-serif; font-size: 14px; background: var(--thread-white); color: var(--ink); }
+  .field textarea { min-height: 80px; resize: vertical; }
+  .star-picker { display: flex; gap: 8px; margin-top: 4px; }
+  .star-picker button { background: none; border: none; padding: 0; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+  .star-picker .knot { width: 20px; height: 20px; cursor: pointer; }
+  .form-msg { font-size: 13px; padding: 10px 12px; border-radius: 8px; }
+  .form-msg.ok { background: #E4EEE1; color: #2F5233; }
+  .form-msg.err { background: #F6E1DC; color: #7A3421; }
+  .review-list { display: flex; flex-direction: column; gap: 16px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+  .review-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--warp); }
+  .review-top { display: flex; justify-content: space-between; align-items: center; }
+  .review-name { font-weight: 600; font-size: 14px; }
+  .review-date { font-size: 12px; color: var(--ink-soft); }
+  .review-knots { display: flex; gap: 3px; margin-top: 6px; }
+  .review-knots .knot { width: 11px; height: 11px; }
+  .review-text { font-size: 14px; color: var(--ink); line-height: 1.6; margin-top: 10px; }
+  .review-empty { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 24px 0; }
+  .review-loading { font-size: 13px; color: var(--ink-soft); }
+
+  footer { padding: 40px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-brand { font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px; }
+  .footer-note { font-size: 13px; color: var(--ink-soft); }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; aspect-ratio: 16/9; }
+    .values { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery-item.tall .swatch { aspect-ratio: 1/1; }
+    .reviews-layout { grid-template-columns: 1fr; }
+    .location-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" id="s-brand">LUNGSIN</div>
+    <ul class="nav-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#tentang">Tentang Kami</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#lokasi">Lokasi</a></li>
+      <li><a href="#ulasan">Ulasan</a></li>
+    </ul>
+    <a class="nav-cta" id="s-wa-nav" href="#" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" id="s-hero-eyebrow"></p>
+      <h1><span id="s-hero-headline"></span><br><em id="s-hero-headline-italic"></em></h1>
+      <p class="lede" id="s-hero-lede"></p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#galeri">Lihat Koleksi</a>
+        <a class="btn-ghost" href="#tentang">Cerita Kami</a>
+      </div>
+    </div>
+    <div class="hero-visual" role="img" aria-label="Ilustrasi motif tenun garis vertikal dan horizontal berwarna indigo dan ochre">
+      <span class="badge" id="s-hero-badge"></span>
+    </div>
+  </div>
+</header>
+
+<div class="weave-divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="about" id="tentang">
+  <div class="wrap">
+    <div class="about-top">
+      <p class="eyebrow" id="s-about-eyebrow"></p>
+      <h2 id="s-about-heading"></h2>
+      <p class="body" id="s-about-body"></p>
+    </div>
+    <div class="values" id="s-values"></div>
+  </div>
+</section>
+
+<section class="gallery" id="galeri">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Cuplikan Galeri</p>
+        <h2>Sebagian karya kami.</h2>
+      </div>
+      <a class="btn-ghost" id="s-wa-gallery" href="#" target="_blank" rel="noopener">Tanya Koleksi Lengkap</a>
+    </div>
+    <div class="gallery-grid" id="s-gallery"></div>
+    <p class="gallery-note">Foto diambil dari data produk terbaru. Kelola lewat panel admin (/admin).</p>
+  </div>
+</section>
+
+<div class="weave-divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="location" id="lokasi">
+  <div class="wrap">
+    <p class="eyebrow">Kunjungi Kami</p>
+    <h2>Datang langsung ke sanggar tenun.</h2>
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="location-row"><span class="location-dot"></span><div><p class="label">Alamat</p><p class="value" id="s-loc-address"></p></div></div>
+        <div class="location-row"><span class="location-dot"></span><div><p class="label">Jam Buka</p><p class="value" id="s-loc-hours"></p></div></div>
+        <div class="location-row"><span class="location-dot"></span><div><p class="label">Kontak</p><p class="value" id="s-loc-contact"></p></div></div>
+        <a class="btn-ghost" style="margin-top: 8px; align-self: flex-start;" id="s-loc-maps-link" href="#" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+      <div class="map-frame">
+        <iframe id="s-loc-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="ulasan">
+  <div class="wrap">
+    <p class="eyebrow">Ulasan Pelanggan</p>
+    <h2>Cerita dari yang sudah memakainya.</h2>
+    <div class="reviews-layout">
+      <div>
+        <div class="rating-summary">
+          <div class="rating-big" id="avg-rating">–</div>
+          <div class="knots" id="avg-knots"></div>
+          <div class="rating-count" id="rating-count">Memuat ulasan...</div>
+        </div>
+        <form class="review-form" id="review-form">
+          <div class="field"><label for="rv-name">Nama</label><input id="rv-name" type="text" placeholder="Nama Anda" maxlength="60" required></div>
+          <div class="field">
+            <label>Penilaian</label>
+            <div class="star-picker" id="star-picker">
+              <button type="button" data-val="1" aria-label="1 bintang"><span class="knot"></span></button>
+              <button type="button" data-val="2" aria-label="2 bintang"><span class="knot"></span></button>
+              <button type="button" data-val="3" aria-label="3 bintang"><span class="knot"></span></button>
+              <button type="button" data-val="4" aria-label="4 bintang"><span class="knot"></span></button>
+              <button type="button" data-val="5" aria-label="5 bintang"><span class="knot"></span></button>
+            </div>
+          </div>
+          <div class="field"><label for="rv-text">Ulasan</label><textarea id="rv-text" placeholder="Ceritakan pengalaman Anda memakai produk kami" maxlength="400" required></textarea></div>
+          <div id="form-msg"></div>
+          <button type="submit" class="btn-primary" id="submit-btn">Kirim Ulasan</button>
+        </form>
+      </div>
+      <div class="review-list" id="review-list"><p class="review-loading">Memuat ulasan...</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand" id="s-footer-brand">LUNGSIN</div>
+    <div class="footer-note" id="s-footer-note"></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  fetch('content/site.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) { renderSite(data); })
+    .catch(function (err) { console.error('Gagal memuat content/site.json', err); });
+
+  function renderSite(d) {
+    document.getElementById('s-brand').textContent = d.brand;
+    document.getElementById('s-footer-brand').textContent = d.brand;
+    document.getElementById('s-footer-note').textContent = d.footer_note;
+
+    var waLink = 'https://wa.me/' + d.whatsapp;
+    document.getElementById('s-wa-nav').href = waLink;
+    document.getElementById('s-wa-gallery').href = waLink;
+
+    document.getElementById('s-hero-eyebrow').textContent = d.hero.eyebrow;
+    document.getElementById('s-hero-headline').textContent = d.hero.headline;
+    document.getElementById('s-hero-headline-italic').textContent = d.hero.headline_italic;
+    document.getElementById('s-hero-lede').textContent = d.hero.lede;
+    document.getElementById('s-hero-badge').textContent = d.brand;
+
+    document.getElementById('s-about-eyebrow').textContent = d.about.eyebrow;
+    document.getElementById('s-about-heading').textContent = d.about.heading;
+    document.getElementById('s-about-body').textContent = d.about.body;
+
+    var valuesEl = document.getElementById('s-values');
+    valuesEl.innerHTML = '';
+    d.values.forEach(function (v) {
+      var card = document.createElement('div');
+      card.className = 'value-card';
+      card.innerHTML = '<div class="value-mark"><span></span></div><h3></h3><p></p>';
+      card.querySelector('h3').textContent = v.title;
+      card.querySelector('p').textContent = v.description;
+      valuesEl.appendChild(card);
+    });
+
+    var galleryEl = document.getElementById('s-gallery');
+    galleryEl.innerHTML = '';
+    d.gallery.forEach(function (item) {
+      var el = document.createElement('div');
+      el.className = 'gallery-item' + (item.tall ? ' tall' : '');
+      var swatch = document.createElement('div');
+      swatch.className = 'swatch' + (item.image ? '' : ' ' + item.swatch);
+      if (item.image) { swatch.style.backgroundImage = 'url(' + item.image + ')'; }
+      var caption = document.createElement('div');
+      caption.className = 'gallery-caption';
+      caption.innerHTML = '<div class="name"></div><div class="price"></div>';
+      caption.querySelector('.name').textContent = item.name;
+      caption.querySelector('.price').textContent = item.price;
+      el.appendChild(swatch);
+      el.appendChild(caption);
+      galleryEl.appendChild(el);
+    });
+
+    document.getElementById('s-loc-address').textContent = d.location.address;
+    document.getElementById('s-loc-hours').textContent = d.location.hours;
+    document.getElementById('s-loc-contact').textContent = d.location.contact;
+    var mapQuery = encodeURIComponent(d.location.map_query);
+    document.getElementById('s-loc-iframe').src = 'https://www.google.com/maps?q=' + mapQuery + '&output=embed';
+    document.getElementById('s-loc-maps-link').href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'lungsin_reviews';
+  var SEED = [
+    { name: 'Ratna W.', rating: 5, text: 'Selendangnya halus banget dan warnanya awet meski sudah sering dipakai. Pengirimannya juga rapi.', date: '2026-06-12' },
+    { name: 'Budi Santoso', rating: 4, text: 'Kualitas tenunnya bagus, motifnya khas. Cuma waktu produksinya agak lama karena memang buatan tangan.', date: '2026-05-30' },
+    { name: 'Sinta Dewi', rating: 5, text: 'Beli syal untuk hadiah ibu, beliau suka sekali. Warnanya lembut, terasa alami.', date: '2026-05-02' }
+  ];
+  var selectedRating = 0;
+  var listEl = document.getElementById('review-list');
+  var avgRatingEl = document.getElementById('avg-rating');
+  var avgKnotsEl = document.getElementById('avg-knots');
+  var ratingCountEl = document.getElementById('rating-count');
+  var formMsgEl = document.getElementById('form-msg');
+  var formEl = document.getElementById('review-form');
+  var submitBtn = document.getElementById('submit-btn');
+
+  function renderKnots(container, filledCount, total) {
+    container.innerHTML = '';
+    for (var i = 0; i < total; i++) {
+      var k = document.createElement('span');
+      k.className = 'knot' + (i < filledCount ? ' filled' : '');
+      container.appendChild(k);
+    }
+  }
+  function formatDate(iso) {
+    try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return iso; }
+  }
+  function renderReviews(reviews) {
+    if (!reviews.length) {
+      listEl.innerHTML = '<p class="review-empty">Belum ada ulasan. Jadilah yang pertama menulis cerita Anda.</p>';
+      avgRatingEl.textContent = '–'; renderKnots(avgKnotsEl, 0, 5);
+      ratingCountEl.textContent = 'Belum ada penilaian';
+      return;
+    }
+    var sum = 0; reviews.forEach(function (r) { sum += r.rating; });
+    var avg = sum / reviews.length;
+    avgRatingEl.textContent = avg.toFixed(1);
+    renderKnots(avgKnotsEl, Math.round(avg), 5);
+    ratingCountEl.textContent = reviews.length + ' ulasan pelanggan';
+    var sorted = reviews.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    listEl.innerHTML = '';
+    sorted.forEach(function (r) {
+      var card = document.createElement('div'); card.className = 'review-card';
+      var top = document.createElement('div'); top.className = 'review-top';
+      var name = document.createElement('div'); name.className = 'review-name'; name.textContent = r.name;
+      var date = document.createElement('div'); date.className = 'review-date'; date.textContent = formatDate(r.date);
+      top.appendChild(name); top.appendChild(date);
+      var knots = document.createElement('div'); knots.className = 'review-knots'; renderKnots(knots, r.rating, 5);
+      var text = document.createElement('div'); text.className = 'review-text'; text.textContent = r.text;
+      card.appendChild(top); card.appendChild(knots); card.appendChild(text);
+      listEl.appendChild(card);
+    });
+  }
+  function loadReviews() {
+    if (!window.storage) {
+      renderReviews(SEED);
+      ratingCountEl.textContent += ' (mode tampilan statis — lihat catatan penyiapan ulasan online)';
+      return;
+    }
+    window.storage.get(STORAGE_KEY, true)
+      .then(function (res) { renderReviews(res && res.value ? JSON.parse(res.value) : SEED); })
+      .catch(function () {
+        window.storage.set(STORAGE_KEY, JSON.stringify(SEED), true)
+          .then(function () { renderReviews(SEED); }).catch(function () { renderReviews(SEED); });
+      });
+  }
+  var starButtons = document.querySelectorAll('#star-picker button');
+  starButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedRating = parseInt(btn.getAttribute('data-val'), 10);
+      starButtons.forEach(function (b) {
+        var v = parseInt(b.getAttribute('data-val'), 10);
+        b.querySelector('.knot').classList.toggle('filled', v <= selectedRating);
+      });
+    });
+  });
+  formEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    formMsgEl.innerHTML = '';
+    var name = document.getElementById('rv-name').value.trim();
+    var text = document.getElementById('rv-text').value.trim();
+    if (!window.storage) {
+      formMsgEl.innerHTML = '<p class="form-msg err">Penyimpanan ulasan online belum diaktifkan di hosting ini.</p>';
+      return;
+    }
+    if (!name || !text) { formMsgEl.innerHTML = '<p class="form-msg err">Nama dan ulasan wajib diisi.</p>'; return; }
+    if (selectedRating === 0) { formMsgEl.innerHTML = '<p class="form-msg err">Pilih penilaian bintang terlebih dahulu.</p>'; return; }
+    submitBtn.disabled = true; submitBtn.textContent = 'Mengirim...';
+    window.storage.get(STORAGE_KEY, true)
+      .then(function (res) { return res && res.value ? JSON.parse(res.value) : SEED.slice(); })
+      .catch(function () { return SEED.slice(); })
+      .then(function (reviews) {
+        reviews.push({ name: name, rating: selectedRating, text: text, date: new Date().toISOString().slice(0, 10) });
+        return window.storage.set(STORAGE_KEY, JSON.stringify(reviews), true).then(function () { return reviews; });
+      })
+      .then(function (reviews) {
+        renderReviews(reviews); formEl.reset(); selectedRating = 0;
+        starButtons.forEach(function (b) { b.querySelector('.knot').classList.remove('filled'); });
+        formMsgEl.innerHTML = '<p class="form-msg ok">Terima kasih, ulasan Anda sudah tersimpan.</p>';
+      })
+      .catch(function () { formMsgEl.innerHTML = '<p class="form-msg err">Gagal menyimpan ulasan. Coba lagi sebentar lagi.</p>'; })
+      .finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Kirim Ulasan'; });
+  });
+  loadReviews();
+})();
+</script>
+
+</body>
+</html>

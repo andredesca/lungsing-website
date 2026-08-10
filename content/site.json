@@ -1,0 +1,35 @@
+{
+  "brand": "LUNGSIN",
+  "whatsapp": "6281234567890",
+  "hero": {
+    "eyebrow": "Kriya tenun sejak 2016",
+    "headline": "Setiap utas",
+    "headline_italic": "punya cerita.",
+    "lede": "LUNGSIN menenun kain, selendang, dan aksesori dari benang pewarna alami — dikerjakan tangan oleh para penenun di kampung kami, mengikuti motif yang diwariskan turun-temurun."
+  },
+  "about": {
+    "eyebrow": "Tentang Kami",
+    "heading": "Dari benang lungsin, lahir sehelai kain.",
+    "body": "Nama LUNGSIN kami ambil dari benang vertikal pada alat tenun — fondasi setiap kain sebelum benang pakan disisipkan. Begitu juga usaha ini: dimulai dari beberapa penenun ibu-ibu di kampung, kini menjadi rumah bagi lebih dari 20 pengrajin yang menenun kain dengan pewarna alami dari tanaman sekitar — indigo untuk biru, kunyit untuk kuning, secang untuk merah kecokelatan."
+  },
+  "values": [
+    { "title": "Pewarna Alami", "description": "Warna diambil dari tanaman lokal — indigo, kunyit, dan secang — tanpa pewarna kimia sintetis." },
+    { "title": "Ditenun Tangan", "description": "Setiap helai dikerjakan dengan alat tenun bukan mesin, butuh 3–7 hari per lembar kain." },
+    { "title": "Motif Warisan", "description": "Pola yang kami tenun diturunkan dari generasi ke generasi, menjaga corak khas daerah tetap hidup." }
+  ],
+  "gallery": [
+    { "name": "Selendang Tenun Ikat \"Senja Rangkas\"", "price": "Rp185.000", "swatch": "swatch-1", "tall": true, "image": "" },
+    { "name": "Tas Anyaman Pandan \"Kubu\"", "price": "Rp120.000", "swatch": "swatch-2", "tall": false, "image": "" },
+    { "name": "Dompet Kulit Nabati \"Ranting\"", "price": "Rp95.000", "swatch": "swatch-3", "tall": false, "image": "" },
+    { "name": "Kain Sarung Tenun \"Lereng Biru\"", "price": "Rp310.000", "swatch": "swatch-4", "tall": false, "image": "" },
+    { "name": "Syal Tenun Alami \"Kunyit Senja\"", "price": "Rp150.000", "swatch": "swatch-5", "tall": true, "image": "" },
+    { "name": "Taplak Tenun \"Motif Kawung\"", "price": "Rp210.000", "swatch": "swatch-6", "tall": false, "image": "" }
+  ],
+  "location": {
+    "address": "Sanggar Tenun LUNGSIN, Jl. Kampung Tenun No. 12, Kec. Sukamaju, Jawa Tengah 57xxx",
+    "hours": "Senin–Sabtu, 09.00–17.00 WIB",
+    "contact": "0812-3456-7890 (WhatsApp)",
+    "map_query": "Kampung Tenun, Jawa Tengah"
+  },
+  "footer_note": "Kampung Tenun, Jawa Tengah — WhatsApp: 0812-3456-7890"
+}
